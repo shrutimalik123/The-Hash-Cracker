@@ -1,0 +1,42 @@
+import random
+import hashlib
+
+def hash_cracker():
+    # 1. Database Setup
+    # A list of common "passwords" to simulate a dictionary attack
+    wordlist = ["admin", "password123", "qwerty", "shadow", "hunter2", "letmein"]
+    
+    # Generate the secret target
+    secret_password = random.choice(wordlist)
+    # Create a SHA-256 hash of the secret password
+    target_hash = hashlib.sha256(secret_password.encode()).hexdigest()
+    
+    attempts = 5
+    
+    print("--- 🔐 THE HASH-CRACKER 🔐 ---")
+    print(f"Intercepted Hash: {target_hash}")
+    print("The target is one of these known values:")
+    print(f" {', '.join(wordlist)}")
+    print("\nIdentify the plain-text password to breach the system.")
+
+    # 2. Game Loop
+    while attempts > 0:
+        print(f"\nRemaining Decryption Cycles: {attempts}")
+        guess = input("Enter Password Guess: ").strip().lower()
+
+        # 3. Hashing Logic
+        # Convert the player's guess into a hash to see if it matches the target
+        guess_hash = hashlib.sha256(guess.encode()).hexdigest()
+
+        if guess_hash == target_hash:
+            print(f"✅ ACCESS GRANTED! '{guess}' matches the hash.")
+            print(f"System Breach Successful.")
+            return
+        else:
+            attempts -= 1
+            print("❌ HASH MISMATCH. Trace detected.")
+
+    # 4. End State
+    print(f"\n💀 LOCKOUT! The correct password was '{secret_password}'.")
+
+hash_cracker()
